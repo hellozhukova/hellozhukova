@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="60" viewBox="0 0 880 60" fill="none">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif;
+           font-size: 32px; font-weight: 700; fill: #1d1d1f; letter-spacing: -0.8px; }
+  </style>
+  <text x="440" y="42" text-anchor="middle">Projects</text>
+</svg>

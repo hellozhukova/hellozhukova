@@ -11,6 +11,7 @@ I build with vanilla HTML, CSS & JavaScript. Right now I'm working on **Discord 
 
 <img src="./assets/heading-projects.svg" width="100%" alt="Projects" /><br/>
 <!-- projects:start -->
+<a href="https://github.com/hellozhukova/gleam-bot"><img src="./assets/project-1.svg" width="100%" alt="gleam-bot" /></a>
 <!-- projects:end -->
 
 <br/><br/>
