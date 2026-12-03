@@ -1,0 +1,39 @@
+# Каждую ночь пересобирает картинки статистики с твоими свежими данными
+name: Update stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # каждый день в 03:17 UTC
+  workflow_dispatch:        # кнопка «Run workflow» во вкладке Actions
+  push:
+    branches: [main]
+    paths: ["scripts/**", "assets/icons/**", ".github/workflows/**"]
+
+permissions:
+  contents: write           # чтобы бот мог закоммитить новую картинку
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Draw dock, pills and buttons
+        run: node scripts/make-ui.mjs
+
+      - name: Draw stats
+        run: node scripts/stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # GitHub даёт этот токен сам, создавать ничего не надо
+          GH_USER: ${{ github.repository_owner }}     # твой логин
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --staged --quiet || (git commit -m "chore: update stats" && git push)
