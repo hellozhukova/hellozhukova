@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183" height="48" viewBox="0 0 183 48" fill="none">
+  <defs>
+    <filter id="s" x="-20%" y="-40%" width="140%" height="200%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000" flood-opacity="0.04"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.04"/>
+    </filter>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif; font-size: 12px; fill: #3a3a3c; }
+    .pulse { animation: pulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+  </style>
+  <rect x="10" y="10" width="163" height="28" rx="14" fill="#fff" filter="url(#s)"/>
+  <rect x="10.5" y="10.5" width="162" height="27" rx="13.5" stroke="#000" stroke-opacity="0.07"/>
+  <circle class="pulse" cx="24" cy="24" r="3.5" fill="#30d158"/>
+       <line x1="35.5" y1="17" x2="35.5" y2="31" stroke="#000" stroke-opacity="0.1"/>
+  <text x="45" y="28.32">open for freelance</text>
+</svg>
