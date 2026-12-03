@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Draw dock, pills and buttons
+      - name: Draw dock, headings and pill
         run: node scripts/make-ui.mjs
 
       - name: Draw stats
@@ -31,9 +31,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # GitHub даёт этот токен сам, создавать ничего не надо
           GH_USER: ${{ github.repository_owner }}     # твой логин
 
+      - name: Draw project cards
+        run: node scripts/projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
+          git add assets README.md
           git diff --staged --quiet || (git commit -m "chore: update stats" && git push)

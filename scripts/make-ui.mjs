@@ -3,7 +3,6 @@
 //   assets/skills-light.svg  — док с иконками навыков (как в macOS)
 //   assets/heading-*.svg     — заголовки разделов
 //   assets/pill-status.svg   — «таблетка» со статусом над шапкой
-//   assets/btn-*.svg         — кнопки-ссылки внизу
 //
 // Чтобы поменять навыки или подписи — правь CONFIG и запусти:  node scripts/make-ui.mjs
 // (или просто закоммить изменения — GitHub Actions пересоберёт всё сам)
@@ -23,11 +22,7 @@ const CONFIG = {
   ],
   status: "open for freelance",
   // Заголовки разделов (файл → текст)
-  headings: { skills: "Skills", activity: "Activity", connect: "Let's connect" },
-  buttons: [
-    { file: "btn-email", label: "Email", icon: "mail" },
-    { file: "btn-upwork", label: "Upwork", icon: "case" },
-  ],
+  headings: { projects: "Projects", skills: "Skills", activity: "Activity" },
 };
 
 const FONT = `-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, Helvetica, Arial, sans-serif`;
@@ -138,7 +133,7 @@ function makeDock() {
 </svg>`;
 }
 
-// ---------- Таблетки и кнопки ----------
+// ---------- Таблетка (и кнопки, если понадобятся) ----------
 const ICONS = {
   mail: `<rect x="-6.5" y="-4.5" width="13" height="9" rx="2" stroke="#6e6e73" stroke-width="1.3"/><path d="M-5.5 -3.2 0 0.8 5.5 -3.2" stroke="#6e6e73" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`,
   case: `<rect x="-6.5" y="-3.5" width="13" height="9" rx="2" stroke="#6e6e73" stroke-width="1.3"/><path d="M-2.5 -3.5v-1.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.5M-6.5 0.5h13" stroke="#6e6e73" stroke-width="1.3"/>`,
@@ -195,7 +190,4 @@ writeFileSync("assets/pill-status.svg", pill({ label: CONFIG.status, dot: "#30d1
 for (const [key, title] of Object.entries(CONFIG.headings)) {
   writeFileSync(`assets/heading-${key}.svg`, heading(title));
 }
-for (const b of CONFIG.buttons) {
-  writeFileSync(`assets/${b.file}.svg`, pill({ label: b.label, icon: b.icon, height: 32, size: 13 }));
-}
-console.log("✓ dock, headings, pill and buttons saved to assets/");
+console.log("✓ dock, headings and pill saved to assets/");

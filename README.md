@@ -9,6 +9,12 @@ I build with vanilla HTML, CSS & JavaScript. Right now I'm working on **Discord 
 
 <br/>
 
+<img src="./assets/heading-projects.svg" width="100%" alt="Projects" /><br/>
+<!-- projects:start -->
+<!-- projects:end -->
+
+<br/><br/>
+
 <img src="./assets/heading-skills.svg" width="100%" alt="Skills" /><br/>
 <img src="./assets/skills-light.svg" alt="HTML, CSS, JavaScript, Node.js, npm, API, Git, Discord" />
 
@@ -16,11 +22,5 @@ I build with vanilla HTML, CSS & JavaScript. Right now I'm working on **Discord 
 
 <img src="./assets/heading-activity.svg" width="100%" alt="Activity" /><br/>
 <img src="./assets/stats-light.svg" width="100%" alt="GitHub activity" />
-
-<br/><br/>
-
-<img src="./assets/heading-connect.svg" width="100%" alt="Let's connect" /><br/>
-<a href="mailto:you@example.com"><img src="./assets/btn-email.svg" alt="Email" /></a>
-<a href="https://www.upwork.com/"><img src="./assets/btn-upwork.svg" alt="Upwork" /></a>
 
 </div>
